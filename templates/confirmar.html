@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Confirmar Turno</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #1f3c88, #3498db);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* TARJETA */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* TITULO */
+h2 {
+    margin-bottom: 20px;
+}
+
+/* INFO */
+.info {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+/* TURNO GRANDE */
+.turno {
+    font-size: 40px;
+    font-weight: bold;
+    color: #1f3c88;
+    margin: 20px 0;
+}
+
+/* PRIORIDAD */
+.prioridad {
+    color: red;
+    font-weight: bold;
+}
+
+/* BOTONES */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* CONFIRMAR */
+.btn-confirmar {
+    background: #27ae60;
+    color: white;
+}
+
+/* CANCELAR */
+.btn-cancelar {
+    background: #e74c3c;
+    color: white;
+}
+
+/* HOVER */
+button:hover {
+    opacity: 0.9;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h2>🎟️ Confirmar Turno</h2>
+
+    <div class="turno">
+        {{tipo.upper()}}
+    </div>
+
+    <p class="info"><b>Nombre:</b> {{nombre}}</p>
+    <p class="info"><b>Servicio:</b> {{tipo}}</p>
+
+    {% if prioridad != "normal" %}
+        <p class="info prioridad">Prioridad: {{prioridad}}</p>
+    {% else %}
+        <p class="info">Prioridad: Normal</p>
+    {% endif %}
+
+    <!-- CONFIRMAR -->
+    <form method="POST" action="/sacar_turno">
+        <input type="hidden" name="nombre" value="{{nombre}}">
+        <input type="hidden" name="tipo" value="{{tipo}}">
+        <input type="hidden" name="prioridad" value="{{prioridad}}">
+        <button class="btn-confirmar">✅ Confirmar turno</button>
+    </form>
+
+    <!-- CANCELAR -->
+    <a href="/">
+        <button class="btn-cancelar">❌ Cancelar</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Digiturnos Banco</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #eef2f7;
+    margin: 0;
+}
+
+header {
+    background: #1f3c88;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.columns {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.col {
+    flex: 1;
+    min-width: 300px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn {
+    background: #3498db;
+    color: white;
+}
+
+.btn-atender {
+    background: #27ae60;
+    color: white;
+}
+
+.turno {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.prioridad {
+    color: red;
+    font-weight: bold;
+}
+
+.contador {
+    background: #f1c40f;
+    padding: 5px;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>🏦 Sistema de Digiturnos</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>🎟️ Sacar Turno</h2>
+
+    <form method="POST" action="/preview_turno">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+
+        <select name="tipo">
+            <option value="caja">Caja</option>
+            <option value="asesoria">Asesoría</option>
+        </select>
+
+        <select name="prioridad">
+            <option value="normal">Normal</option>
+            <option value="embarazo">Embarazo</option>
+            <option value="adulto_mayor">Adulto mayor</option>
+            <option value="discapacidad">Discapacidad</option>
+        </select>
+
+        <button class="btn">Generar turno</button>
+    </form>
+</div>
+
+<div class="columns">
+
+<div class="col card">
+    <h2>💰 Caja</h2>
+    <p class="contador">En espera: {{total_caja}}</p>
+
+    <p><b>Último:</b><br>
+    {% if ultimo_caja %}
+        Turno {{ultimo_caja.turno}} - {{ultimo_caja.nombre}}
+    {% else %}
+        Ninguno
+    {% endif %}
+    </p>
+
+    <h3 class="prioridad">Prioridad</h3>
+    <ul>
+    {% for t in caja_p %}
+        <li class="turno">
+            {{t.turno}} - {{t.nombre}}
+            ({{t.prioridad}})
+        </li>
+    {% endfor %}
+    </ul>
+
+    <h3>Normal</h3>
+    <ul>
+    {% for t in caja_n %}
+        <li class="turno">{{t.turno}} - {{t.nombre}}</li>
+    {% endfor %}
+    </ul>
+
+    <a href="/atender_caja">
+        <button class="btn-atender">Atender</button>
+    </a>
+</div>
+
+<div class="col card">
+    <h2>👨‍💼 Asesoría</h2>
+    <p class="contador">En espera: {{total_asesoria}}</p>
+
+    <p><b>Último:</b><br>
+    {% if ultimo_asesoria %}
+        Turno {{ultimo_asesoria.turno}} - {{ultimo_asesoria.nombre}}
+    {% else %}
+        Ninguno
+    {% endif %}
+    </p>
+
+    <h3 class="prioridad">Prioridad</h3>
+    <ul>
+    {% for t in asesoria_p %}
+        <li class="turno">
+            {{t.turno}} - {{t.nombre}}
+            ({{t.prioridad}})
+        </li>
+    {% endfor %}
+    </ul>
+
+    <h3>Normal</h3>
+    <ul>
+    {% for t in asesoria_n %}
+        <li class="turno">{{t.turno}} - {{t.nombre}}</li>
+    {% endfor %}
+    </ul>
+
+    <a href="/atender_asesoria">
+        <button class="btn-atender">Atender</button>
+    </a>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
